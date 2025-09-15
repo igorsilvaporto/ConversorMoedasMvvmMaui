@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ConversorMoedasMvvmMaui.MainPage"
+             Title="Exemplo de MVVM Conversor de Moedas">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+
+        <Label Text="{Binding Info}" 
+               FontSize="16" 
+               TextColor="Gray"/>
+
+        <Entry Placeholder="Digite o valor" Text="{Binding Amount, Mode=TwoWay}"  Keyboard="Numeric"/>
+
+        <Picker Title="De:" ItemsSource="{Binding Currencies}" SelectedItem="{Binding FromCurrency, Mode=TwoWay}"/>
+
+        <Picker Title="Para:" ItemsSource="{Binding Currencies}" SelectedItem="{Binding ToCurrency, Mode=TwoWay}"/>
+
+        <Button Text="Inverter" Command="{Binding InverterCommand}"/>
+
+        <Button Text="Converter" Command="{Binding ConvertCommand}"/>
+
+        <Label Text="{Binding Result}" FontSize="18" FontAttributes="Bold"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>
+
